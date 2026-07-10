@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "SBI PO Quant Textbook"
+version = "1.0.0"
+id = "artifacts/sbi-textbook"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22667
+
+[services.development]
+run = "pnpm --filter @workspace/sbi-textbook run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sbi-textbook", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sbi-textbook/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22667"
+BASE_PATH = "/"
